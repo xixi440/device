@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付页面</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        .iframe-wrapper {
+            width: 100vw;
+            height: 100vh;
+            overflow: auto; 
+        }
+       
+        iframe {
+            width: 1200px; 
+            height: 800px; 
+            border: none;
+            transform-origin: top left; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="iframe-wrapper">
+    <iframe id="pc-site" src="https://pay.qq.com/midas/minipay_v2/views/cpay/game.shtml?sandbox=0&appid=1450023163&openid=10975E7779E1FBD29124925458914FAF&openkey=08497B55C077433175B90AFEBF3C6094&session_id=openid&zoneid=1&buy_quantity=45&session_type=kp_accesstoken&resultAction=back&skin=pay&pf=qq_m_qq-2001-iap-2011-V1_IPH_SQ"></iframe>
+</div>
+
+<script>
+ 
+    function scaleIframe() {
+        const iframe = document.getElementById('pc-site');
+        const screenWidth = window.innerWidth;
+        const scale = screenWidth / 1200; 
+        
+   
+        iframe.style.transform = `scale(${scale})`;
+    
+        iframe.style.height = (window.innerHeight / scale) + 'px'; 
+    }
+
+    window.onload = scaleIframe;
+    window.onresize = scaleIframe;
+</script>
+
+</body>
+</html>
